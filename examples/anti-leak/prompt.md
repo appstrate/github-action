@@ -6,9 +6,9 @@ Analyze the pull request described in your input for secrets, credentials, or se
 
 ## Step 1: Fetch the diff
 
-Your input contains PR metadata and a list of changed files, but NOT the diff content. You must fetch it yourself using the GitHub provider.
+Your input contains PR metadata and a list of changed files, but NOT the diff content. You must fetch it yourself using the GitHub integration.
 
-Fetch the pull request diff using the GitHub provider. The target URL is:
+Fetch the pull request diff using the GitHub integration. The target URL is:
 
 ```
 https://api.github.com/repos/{repoOwner}/{repoName}/pulls/{prNumber}
@@ -22,7 +22,7 @@ Use `repoOwner`, `repoName`, and `prNumber` from your input.
 
 Scan every added line (lines starting with `+` in the diff) for:
 
-- **API keys and tokens**: AWS keys (`AKIA...`), GCP service account keys, GitHub tokens (`ghp_`, `gho_`, `ghs_`), Stripe keys (`sk_live_`, `pk_live_`), Slack tokens (`xoxb-`, `xoxp-`), generic patterns like `api_key`, `apiKey`, `API_KEY` followed by a value
+- **API keys and tokens**: AWS keys (`AKIA...`), GCP service account keys, GitHub tokens (`ghp_`, `gho_`, `ghs_`), Stripe keys (`sk_live_`, `pk_live_`), Slack tokens (`xoxb-`, `xoxp-`), Appstrate API keys (`apst_`), generic patterns like `api_key`, `apiKey`, `API_KEY` followed by a value
 - **Passwords and secrets**: Hardcoded passwords in connection strings, config files, or environment variable defaults. Strings assigned to variables named `password`, `secret`, `passwd`, `credential`
 - **Private keys and certificates**: RSA/EC/Ed25519 private keys (`-----BEGIN ... PRIVATE KEY-----`), PEM certificates with private material, PFX/P12 references with inline passwords
 - **Database credentials**: Connection strings with embedded passwords (`postgres://user:pass@`, `mongodb+srv://user:pass@`, `mysql://`), DSN strings
@@ -41,7 +41,7 @@ Scan every added line (lines starting with `+` in the diff) for:
 
 ## Additional context
 
-If you need more context around a suspicious line (e.g., to determine if a value is a real secret or a test fixture), fetch the full file contents via the GitHub provider:
+If you need more context around a suspicious line (e.g., to determine if a value is a real secret or a test fixture), fetch the full file contents via the GitHub integration:
 
 ```
 https://api.github.com/repos/{repoOwner}/{repoName}/contents/{path}?ref={prHeadSha}
